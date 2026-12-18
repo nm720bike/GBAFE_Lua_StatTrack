@@ -64,6 +64,14 @@ local baseAddressMap = {
 	['Blazing Sword U'] = 0x0202BD08
 }
 
+local turnNumberMap = {
+    ['Sealed Sword J'] = 0x0202AA48 + 0x10,
+    ['Blazing Sword U'] = 0x0202BBF8 + 0x10,
+    ['Blazing Sword J'] = 0x0202BBF4 + 0x10,
+    ['Sacred Stones U'] = 0x0202BCF0 + 0x10,
+    ['Sacred Stones J'] = 0x0202BCEC + 0x10
+}
+
 local color_arr = {
 	[0] = {"#532e21", "#A97060"},
 	[1] = {"#252153", "#6660a9"},
@@ -1051,14 +1059,16 @@ function draw()
 	drawLine(0+offset, 102, width+offset, 102, foreground_color, "emucore") -- horizontal line at 102
 	drawLine(0+offset, 112, width+offset, 112, foreground_color, "emucore") -- horizontal line at 112
 	
-	gui.drawImageRegion("./images/ref_img.png",0,0,13,6,1+offset,45) -- lvl
-	gui.drawImageRegion("./images/ref_img.png",0,6,13,6,1+offset,55) -- hp
-	gui.drawImageRegion("./images/ref_img.png",0,12,13,6,1+offset,65) -- str
-	gui.drawImageRegion("./images/ref_img.png",0,18,13,6,1+offset,75) -- skl
-	gui.drawImageRegion("./images/ref_img.png",0,24,13,6,1+offset,85) -- spd
-	gui.drawImageRegion("./images/ref_img.png",0,30,13,6,1+offset,95) -- lck
-	gui.drawImageRegion("./images/ref_img.png",0,36,13,6,1+offset,105) -- def
-	gui.drawImageRegion("./images/ref_img.png",0,42,13,6,1+offset,115) -- res
+	drawTurnCount(offset)
+    
+	gui.drawImageRegion("./images/ref_img.png",0,0  ,13,6,1+offset,45) -- lvl
+	gui.drawImageRegion("./images/ref_img.png",0,6  ,13,6,1+offset,55) -- hp
+	gui.drawImageRegion("./images/ref_img.png",0,12 ,13,6,1+offset,65) -- str
+	gui.drawImageRegion("./images/ref_img.png",0,18 ,13,6,1+offset,75) -- skl
+	gui.drawImageRegion("./images/ref_img.png",0,24 ,13,6,1+offset,85) -- spd
+	gui.drawImageRegion("./images/ref_img.png",0,30 ,13,6,1+offset,95) -- lck
+	gui.drawImageRegion("./images/ref_img.png",0,36 ,13,6,1+offset,105) -- def
+	gui.drawImageRegion("./images/ref_img.png",0,42 ,13,6,1+offset,115) -- res
 	if (num_displayed_units > 0) then
 		CurrentUnitIndex = (#CurrentUnits - 1 - character_rotater) % #CurrentUnits
 	else
@@ -1335,6 +1345,18 @@ function draw()
 			end
 		end
 	end
+end
+
+function drawTurnCount(offset)
+    local turnCount = memory.readbyte(turnNumberMap[currentGame])
+    gui.drawImageRegion("./images/ref_img.png",0,218,13,6,1+offset,25) -- Turn
+    if (turnCount < 100) then
+        gui.drawImageRegion("./images/ref_img.png",13,0 + (memory.readbyte(turnNumberMap[currentGame])) *6,9,6,1+offset,32) -- Turn #
+    else
+        print(math.floor(memory.readbyte(turnNumberMap[currentGame]) / 10))
+        gui.drawImageRegion("./images/ref_img.png",13,0 + (math.floor(memory.readbyte(turnNumberMap[currentGame]) / 10)) *6,9,6,1+offset,32) -- If >= 100, then first draw the / 10 (102 -> 10)
+        gui.drawImageRegion("./images/ref_img.png",13,0 + (memory.readbyte(turnNumberMap[currentGame]) % 10) *6,9,6,1+offset+6,32) -- Then draw the % 10 (102 -> 2)
+    end
 end
 
 function drawOnTop()
