@@ -2,7 +2,8 @@ README for GBA FE Lua StatTrack script - BizHawk Version.
 
 To run this script, put it, and the images folder in our LUA folder, and run RNGscramblerBizHawk_StatTrack.lua from the LUA console
 
-Credit to Dondon151 for the RNG scrambler functionality of this script. And shoutout to Geene whose scripts I borrowed some insiration from and whose readme I copied from
+Credit to Dondon151 for the RNG scrambler functionality of this script.
+Credit to Geene for adding the turn count functionality, as well as other scripts of his which I borrowed inspiration from
 
 This script currently works for all FE6 (J) FE7 (U) and FE8 (U) 
 
